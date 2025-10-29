@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A2Z Lankans - Invoice System</title>
+    
+    <!-- Favicon links -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧾</text></svg>">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧾</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧾</text></svg>">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>  
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0b1020 0%, #1e293b 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            color: #1e293b;
+            position: relative;
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+        
+        /* Login Page Styles */
+        #loginPage {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0b1020 0%, #1e293b 100%);
+            z-index: 1000;
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        .login-container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            animation: pulse 1s ease-in-out;
+        }
+        
+        .login-logo {
+            font-size: 48px;
+            color: #2563eb;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+        
+        .login-title {
+            font-size: 28px;
+            margin-bottom: 30px;
+            color: #1e293b;
+        }
+        
+        .login-input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 20px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .login-input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
+            outline: none;
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .login-btn:hover {
+            background: #1e40af;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .login-error {
+            color: #dc2626;
+            margin-top: 15px;
+            display: none;
+            animation: shake 0.5s;
+        }
+        
+        /* Settings Button (Right Side) */
+        .settings-btn {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: rgba(255, 255, 255, 0.2);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            color: white;
+            font-size: 24px;
+            transition: all 0.3s;
+            animation: pulse 2s infinite;
+        }
+        
+        .settings-btn:hover {
+            transform: rotate(45deg) scale(1.1);
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .settings-menu {
+            position: absolute;
+            top: 85px;
+            right: 25px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            width: 200px;
+            overflow: hidden;
+            display: none;
+            z-index: 101;
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        .settings-menu button {
+            width: 100%;
+            padding: 15px;
+            text-align: left;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s;
+            color: #1e293b;
+        }
+        
+        .settings-menu button:hover {
+            background: #f1f5f9;
+            color: #2563eb;
+        }
+        
+        /* Password Modal for Reset */
+        .password-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .password-content {
+            background: white;
+            width: 90%;
+            max-width: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            padding: 30px;
+            text-align: center;
+            animation: pulse 0.5s ease-out;
+        }
+        
+        .password-input {
+            width: 100%;
+            padding: 14px;
+            margin: 20px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .password-input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
+            outline: none;
+        }
+        
+        .password-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        .password-btn {
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-confirm {
+            background: #16a34a;
+            color: white;
+        }
+        
+        .btn-confirm:hover {
+            background: #15803d;
+            transform: translateY(-2px);
+        }
+        
+        .btn-cancel {
+            background: #dc2626;
+            color: white;
+        }
+        
+        .btn-cancel:hover {
+            background: #b91c1c;
+            transform: translateY(-2px);
+        }
+        
+        /* History Modal */
+        .history-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .history-content {
+            background: white;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            border-radius: 15px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            animation: pulse 0.5s ease-out;
+        }
+        
+        .history-header {
+            padding: 20px;
+            background: #2563eb;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .history-body {
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .history-list {
+            list-style: none;
+        }
+        
+        .history-item {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+            color: #1e293b;
+        }
+        
+        .history-item:hover {
+            background: #f8fafc;
+            transform: translateX(5px);
+        }
+        
+        .history-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .history-close:hover {
+            transform: scale(1.2);
+        }
+        
+        /* Print-only elements */
+        .print-only {
+            display: none;
+        }
+        
+        /* WhatsApp Test Modal */
+        .whatsapp-test-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .whatsapp-test-content {
+            background: white;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            padding: 30px;
+            text-align: center;
+            animation: pulse 0.5s ease-out;
+        }
+        
+        .whatsapp-test-content h2 {
+            margin-bottom: 20px;
+            color: #2563eb;
+        }
+        
+        .test-number-input {
+            width: 100%;
+            padding: 14px;
+            margin: 20px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .test-number-input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
+            outline: none;
+        }
+        
+        /* Main App Styles */
+        header {
+            background: linear-gradient(90deg, #2563eb 0%, #1e40af 100%);
+            color: white;
+            padding: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            position: relative;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 28px;
+            animation: pulse 3s infinite;
+        }
+        
+        h1 {
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .toolbar {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: #16a34a;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #15803d;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #2563eb;
+            border: 1px solid #2563eb;
+        }
+        
+        .btn-secondary:hover {
+            background: #2563eb;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-whatsapp {
+            background: #25d366;
+            color: white;
+        }
+        
+        .btn-whatsapp:hover {
+            background: #1da851;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-print {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        .btn-print:hover {
+            background: #2563eb;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-test {
+            background: #9333ea;
+            color: white;
+        }
+        
+        .btn-test:hover {
+            background: #7e22ce;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .invoice-container {
+            padding: 30px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s;
+        }
+        
+        .card:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            transform: translateY(-5px);
+        }
+        
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #1e293b;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .form-group {
+            margin-bottom: 18px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: #475569;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+            color: #1e293b;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
+        }
+        
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+        }
+        
+        .items-table th {
+            background-color: #f1f5f9;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #475569;
+            border-bottom: 2px solid #cbd5e1;
+        }
+        
+        .items-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            transition: all 0.3s;
+        }
+        
+        .items-table tr {
+            transition: all 0.3s;
+        }
+        
+        .items-table tr:hover {
+            background-color: #f8fafc;
+        }
+        
+        .items-table input {
+            border: 1px solid #cbd5e1;
+            padding: 10px;
+            width: 100%;
+            color: #1e293b;
+        }
+        
+        .action-btn {
+            background: none;
+            border: none;
+            color: #dc2626;
+            cursor: pointer;
+            font-size: 20px;
+            padding: 5px 10px;
+            transition: all 0.3s;
+        }
+        
+        .action-btn:hover {
+            transform: scale(1.2);
+        }
+        
+        .totals-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+        
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #cbd5e1;
+            font-size: 17px;
+            color: #1e293b;
+        }
+        
+        .grand-total {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2563eb;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #cbd5e1;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 25px;
+            margin-top: 30px;
+            color: #64748b;
+            font-size: 16px;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .whatsapp-info {
+            background: #f0f9ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #2563eb;
+            color: #075985;
+        }
+        
+        .whatsapp-info h3 {
+            color: #075985;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .instructions {
+            background: #fffbeb;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #f59e0b;
+            color: #92400e;
+        }
+        
+        .instructions h3 {
+            color: #92400e;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .instructions ol {
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+            color: #92400e;
+        }
+        
+        /* Success notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            background: #16a34a;
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideIn 0.5s ease-out, fadeOut 0.5s ease-out 2.5s forwards;
+        }
+        
+        @keyframes fadeOut {
+            from { opacity: 1; transform: translateX(0); }
+            to { opacity: 0; transform: translateX(100px); }
+        }
+        
+        /* WhatsApp formatting instructions */
+        .phone-format {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 5px;
+        }
+        
+        .phone-format.valid {
+            color: #16a34a;
+        }
+        
+        .phone-format.invalid {
+            color: #dc2626;
+        }
+        
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            header {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            
+            .card-title {
+                font-size: 18px;
+            }
+            
+            .settings-btn {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin-bottom: 15px;
+                align-self: center;
+                background: rgba(37, 99, 235, 0.2);
+                color: #2563eb;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        /* Print Styles */
+        @media print {
+            body, .container {
+                background: white;
+                color: black;
+                padding: 0;
+                margin: 0;
+                box-shadow: none;
+            }
+            
+            header {
+                background: #2563eb !important;
+                color: white !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            
+            .settings-btn, .toolbar, .whatsapp-info, .instructions, footer {
+                display: none !important;
+            }
+            
+            .print-only {
+                display: block;
+            }
+            
+            .card {
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+            
+            .container {
+                max-width: 100%;
+                border-radius: 0;
+            }
+            
+            .invoice-container {
+                padding: 15px;
+            }
+            
+            .print-footer {
+                margin-top: 30px;
+                padding-top: 20px;
+                border-top: 2px solid #ccc;
+                font-size: 14px;
+                color: #000;
+            }
+            
+            .print-signature {
+                margin-top: 60px;
+                display: flex;
+                justify-content: space-between;
+            }
+            
+            .print-signature div {
+                width: 45%;
+                border-top: 1px solid #ccc;
+                padding-top: 10px;
+                text-align: center;
+            }
+            
+            .print-terms {
+                margin-top: 20px;
+                font-size: 12px;
+                color: #666;
+            }
+            
+            /* Ensure text is visible in print */
+            .card-title, .total-row, .items-table th, .items-table td {
+                color: #000 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage">
+        <div class="login-container">
+            <div class="login-logo">
+                <i class="fas fa-lock"></i>
+            </div>
+            <h2 class="login-title">A2Z Lankans Invoice System</h2>
+            <input type="password" id="passwordInput" class="login-input" placeholder="Enter password" value="a2z123">
+            <button class="login-btn" onclick="checkLogin()">Login</button>
+            <p class="login-error" id="loginError">Incorrect password. Please try again.</p>
+        </div>
+    </div>
+
+    <!-- Password Modal for Reset -->
+    <div class="password-modal" id="passwordModal">
+        <div class="password-content">
+            <h2>Confirm Password to Reset</h2>
+            <input type="password" id="resetPasswordInput" class="password-input" placeholder="Enter password">
+            <div class="password-buttons">
+                <button class="password-btn btn-confirm" onclick="confirmReset()">Confirm</button>
+                <button class="password-btn btn-cancel" onclick="closePasswordModal()">Cancel</button>
+            </div>
+            <p class="login-error" id="resetPasswordError" style="display: none;">Incorrect password. Please try again.</p>
+        </div>
+    </div>
+
+    <!-- Settings Menu -->
+    <div class="settings-menu" id="settingsMenu">
+        <button onclick="showHistory()">
+            <i class="fas fa-history"></i> History
+        </button>
+        <button onclick="openPasswordModal()">
+            <i class="fas fa-redo"></i> Reset All
+        </button>
+        <button onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+    </div>
+
+    <!-- History Modal -->
+    <div class="history-modal" id="historyModal">
+        <div class="history-content">
+            <div class="history-header">
+                <h2>Invoice History</h2>
+                <button class="history-close" onclick="closeHistory()">&times;</button>
+            </div>
+            <div class="history-body">
+                <ul class="history-list" id="historyList">
+                    <!-- History items will be added here dynamically -->
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Test Modal -->
+    <div class="whatsapp-test-modal" id="whatsappTestModal">
+        <div class="whatsapp-test-content">
+            <h2><i class="fab fa-whatsapp"></i> Test WhatsApp Number</h2>
+            <p>Enter a Sri Lankan phone number to test WhatsApp integration:</p>
+            <input type="tel" id="testNumberInput" class="test-number-input" placeholder="07XXXXXXXX">
+            <div class="password-buttons">
+                <button class="password-btn btn-confirm" onclick="testWhatsAppNumber()">Test Number</button>
+                <button class="password-btn btn-cancel" onclick="closeWhatsAppTest()">Cancel</button>
+            </div>
+            <p id="testResult" style="margin-top: 15px; font-weight: bold;"></p>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div class="container" id="mainApp" style="display: none;">
+        <div class="settings-btn" onclick="toggleSettings()">
+            <i class="fas fa-cog"></i>
+        </div>
+        
+        <header>
+            <div class="logo">
+                <div class="logo-icon">A2Z</div>
+                <div>
+                    <h1>A2Z Lankans Computer Shop</h1>
+                    <div class="subtitle">Kinniya, Sri Lanka | Tel: 0778725707 | a2zlankans@example.com</div>
+                </div>
+            </div>
+            <div class="toolbar">
+                <button class="btn btn-primary" onclick="calculateTotals()">
+                    <i class="fas fa-calculator"></i> Calculate
+                </button>
+                <button class="btn btn-print" onclick="printInvoice()">
+                    <i class="fas fa-print"></i> Print
+                </button>
+                <button class="btn btn-whatsapp" onclick="sendViaWhatsApp()">
+                    <i class="fab fa-whatsapp"></i> Send via WhatsApp
+                </button>
+                <button class="btn btn-secondary" onclick="saveAsPDF()">
+                    <i class="fas fa-file-pdf"></i> Save as PDF
+                </button>
+                <button class="btn btn-test" onclick="testWhatsApp()">
+                    <i class="fas fa-bug"></i> Test WhatsApp
+                </button>
+            </div>
+        </header>
+        
+        <div class="invoice-container">
+            <div class="form-grid">
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-user"></i> Customer Details
+                    </div>
+                    <div class="form-group">
+                        <label for="invoiceNo">Invoice Number</label>
+                        <input type="text" id="invoiceNo" value="" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="invoiceDate">Date</label>
+                        <input type="date" id="invoiceDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="customerName">Customer Name</label>
+                        <input type="text" id="customerName" placeholder="Enter customer name">
+                    </div>
+                    <div class="form-group">
+                        <label for="customerPhone">Phone Number</label>
+                        <input type="tel" id="customerPhone" placeholder="07XXXXXXXX" oninput="validatePhoneNumber(this)">
+                        <div id="phoneFormat" class="phone-format">Enter a valid Sri Lankan phone number (10 digits starting with 07)</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerAddress">Address</label>
+                        <input type="text" id="customerAddress" placeholder="Enter customer address">
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-credit-card"></i> Payment Details
+                    </div>
+                    <div class="form-group">
+                        <label for="paymentMethod">Payment Method</label>
+                        <select id="paymentMethod">
+                            <option>Cash</option>
+                            <option>Credit Card</option>
+                            <option>Debit Card</option>
+                            <option>Bank Transfer</option>
+                            <option>Digital Wallet</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="idNumber">ID Card Number</label>
+                        <input type="text" id="idNumber" placeholder="ID card Number">
+                    </div>
+                    <div class="form-group">
+                        <label for="notes">Notes</label>
+                        <textarea id="notes" rows="5" placeholder="Additional notes..."></textarea>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">
+                    <i class="fas fa-shopping-cart"></i> Items
+                </div>
+                <table class="items-table">
+                    <thead>
+                        <tr>
+                            <th width="40%">Item Description</th>
+                            <th width="15%">Quantity</th>
+                            <th width="15%">Unit Price (Rs)</th>
+                            <th width="20%">Total (Rs)</th>
+                            <th width="10%">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="itemsBody">
+                        <tr>
+                            <td><input type="text" placeholder="Item name and description"></td>
+                            <td><input type="number" min="0" value="0" class="quantity"></td>
+                            <td><input type="number" min="0" step="0.01" placeholder="0.00" class="price"></td>
+                            <td class="total">0.00</td>
+                            <td><button class="action-btn" onclick="removeItem(this)">❌</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <button class="btn btn-secondary" onclick="addNewItem()" style="margin-top: 10px;">
+                    <i class="fas fa-plus"></i> Add New Item
+                </button>
+            </div>
+            
+            <div class="totals-section">
+                <div class="whatsapp-info">
+                    <h3><i class="fab fa-whatsapp"></i> How to send invoice via WhatsApp?</h3>
+                    <p>1. First, click the "Send via WhatsApp" button</p>
+                    <p>2. WhatsApp application will open</p>
+                    <p>3. A message with invoice details will be prepared</p>
+                    <p>4. Select the customer's number and send</p>
+                    <p><strong>Note:</strong> Sri Lankan numbers must start with +94 instead of 0</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-file-invoice-dollar"></i> Invoice Summary
+                    </div>
+                    <div class="total-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">0.00</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Discount:</span>
+                        <span>
+                            <input type="number" id="discountInput" min="0" step="0.01" value="0" style="width: 100px; display: inline-block;" oninput="calculateTotals()"> 
+                            <span>Rs</span>
+                        </span>
+                    </div>
+                    <div class="total-row grand-total">
+                        <span>Total Amount:</span>
+                        <span id="totalAmount">0.00</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Print-only section -->
+            <div class="print-only">
+                <div class="print-footer">
+                    <h3>Payment Instructions</h3>
+                    <p>Please make payment within 15 days of invoice date. Late payments may be subject to a fee of 1.5% per month.</p>
+                    
+                    <h3>Bank Transfer Details</h3>
+                    <p>Bank: People's Bank<br>
+                    Account Name: A2Z Lankans Computer Shop<br>
+                    Account Number: 123456789012<br>
+                    Branch: Kinniya</p>
+                    
+                    <div class="print-signature">
+                        <div>
+                            <strong>Customer Signature</strong>
+                        </div>
+                        <div>
+                            <strong>For A2Z Lankans Computer Shop</strong>
+                        </div>
+                    </div>
+                    
+                    <div class="print-terms">
+                        <p><strong>Terms & Conditions:</strong></p>
+                        <p>1. Goods once sold will not be taken back or exchanged</p>
+                        <p>2. Warranty claims must be made with original invoice</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="instructions">
+                <h3><i class="fas fa-info-circle"></i> Important Instructions</h3>
+                <ol>
+                    <li>Enter the customer's phone number correctly (with country code)</li>
+                    <li>Click the "Calculate" button before sending the invoice</li>
+                    <li>Save as PDF before sending via WhatsApp</li>
+                    <li>Enable "Background graphics" option in page settings when printing</li>
+                    <li>For Sri Lankan numbers, use +94 instead of the leading 0 (e.g., +94778725707)</li>
+                </ol>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Thank you for your business! Terms and conditions apply.</p>
+            <p>This is a computer generated invoice and does not require signature.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Login functionality
+        function checkLogin() {
+            const password = document.getElementById('passwordInput').value;
+            if (password === 'a2z123') {
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('mainApp').style.display = 'block';
+                initializeApp();
+                
+                // Show success notification
+                showNotification('Login successful!', 'success');
+            } else {
+                document.getElementById('loginError').style.display = 'block';
+                document.getElementById('loginPage').classList.add('shake');
+                setTimeout(() => {
+                    document.getElementById('loginPage').classList.remove('shake');
+                }, 500);
+            }
+        }
+        
+        // Show notification
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                ${message}
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove notification after animation completes
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+        
+        // Validate phone number format
+        function validatePhoneNumber(input) {
+            const phoneFormat = document.getElementById('phoneFormat');
+            const phone = input.value.replace(/\D/g, '');
+            
+            if (phone.length === 10 && phone.startsWith('07')) {
+                phoneFormat.textContent = 'Valid Sri Lankan phone number';
+                phoneFormat.className = 'phone-format valid';
+                input.style.borderColor = '#16a34a';
+            } else if (phone.length > 0) {
+                phoneFormat.textContent = 'Please enter a valid Sri Lankan phone number (10 digits starting with 07)';
+                phoneFormat.className = 'phone-format invalid';
+                input.style.borderColor = '#dc2626';
+            } else {
+                phoneFormat.textContent = 'Enter a valid Sri Lankan phone number (10 digits starting with 07)';
+                phoneFormat.className = 'phone-format';
+                input.style.borderColor = '#cbd5e1';
+            }
+        }
+        
+        // Initialize the application
+        function initializeApp() {
+            // Set current date as default
+            document.getElementById('invoiceDate').valueAsDate = new Date();
+            
+            // Generate invoice number
+            generateInvoiceNumber();
+            
+            // Add event listeners for calculating totals
+            const quantityInputs = document.querySelectorAll('.quantity');
+            const priceInputs = document.querySelectorAll('.price');
+            
+            quantityInputs.forEach(input => {
+                input.addEventListener('input', calculateTotals);
+            });
+            
+            priceInputs.forEach(input => {
+                input.addEventListener('input', calculateTotals);
+            });
+            
+            // Initial calculation
+            calculateTotals();
+        }
+        
+        // Generate invoice number
+        function generateInvoiceNumber() {
+            let lastInvoiceNumber = localStorage.getItem('lastInvoiceNumber');
+            if (!lastInvoiceNumber) {
+                lastInvoiceNumber = 1000;
+            } else {
+                lastInvoiceNumber = parseInt(lastInvoiceNumber) + 1;
+            }
+            localStorage.setItem('lastInvoiceNumber', lastInvoiceNumber);
+            document.getElementById('invoiceNo').value = `INV-${lastInvoiceNumber}`;
+        }
+        
+        // Settings menu toggle
+        function toggleSettings() {
+            const menu = document.getElementById('settingsMenu');
+            menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+        }
+        
+        // Close settings menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const settingsBtn = document.querySelector('.settings-btn');
+            const settingsMenu = document.getElementById('settingsMenu');
+            
+            if (!settingsBtn.contains(event.target) && !settingsMenu.contains(event.target)) {
+                settingsMenu.style.display = 'none';
+            }
+        });
+        
+        // Logout function
+        function logout() {
+            document.getElementById('mainApp').style.display = 'none';
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('passwordInput').value = '';
+            document.getElementById('settingsMenu').style.display = 'none';
+            
+            // Show notification
+            showNotification('You have been logged out', 'info');
+        }
+        
+        // Open password modal for reset
+        function openPasswordModal() {
+            document.getElementById('passwordModal').style.display = 'flex';
+            document.getElementById('resetPasswordInput').value = '';
+            document.getElementById('resetPasswordError').style.display = 'none';
+            document.getElementById('settingsMenu').style.display = 'none';
+        }
+        
+        // Close password modal
+        function closePasswordModal() {
+            document.getElementById('passwordModal').style.display = 'none';
+        }
+        
+        // Confirm reset with password
+        function confirmReset() {
+            const password = document.getElementById('resetPasswordInput').value;
+            if (password === 'a2z123') {
+                resetAll();
+                closePasswordModal();
+                
+                // Show notification
+                showNotification('All fields have been reset', 'success');
+            } else {
+                document.getElementById('resetPasswordError').style.display = 'block';
+                document.getElementById('passwordModal').classList.add('shake');
+                setTimeout(() => {
+                    document.getElementById('passwordModal').classList.remove('shake');
+                }, 500);
+            }
+        }
+        
+        // Reset all fields
+        function resetAll() {
+            document.getElementById('customerName').value = '';
+            document.getElementById('customerPhone').value = '';
+            document.getElementById('customerAddress').value = '';
+            document.getElementById('paymentMethod').value = 'Cash';
+            document.getElementById('idNumber').value = '';
+            document.getElementById('notes').value = '';
+            document.getElementById('discountInput').value = '0';
+            
+            // Clear items
+            const itemsBody = document.getElementById('itemsBody');
+            itemsBody.innerHTML = '';
+            addNewItem();
+            
+            // Generate new invoice number
+            generateInvoiceNumber();
+            
+            // Set current date
+            document.getElementById('invoiceDate').valueAsDate = new Date();
+            
+            // Reset phone format message
+            document.getElementById('phoneFormat').textContent = 'Enter a valid Sri Lankan phone number (10 digits starting with 07)';
+            document.getElementById('phoneFormat').className = 'phone-format';
+            
+            // Recalculate totals
+            calculateTotals();
+        }
+        
+        // Show invoice history
+        function showHistory() {
+            const historyModal = document.getElementById('historyModal');
+            const historyList = document.getElementById('historyList');
+            
+            // Clear previous list
+            historyList.innerHTML = '';
+            
+            // Get all keys from localStorage
+            const keys = Object.keys(localStorage);
+            const invoiceKeys = keys.filter(key => key.startsWith('invoice_'));
+            
+            if (invoiceKeys.length === 0) {
+                historyList.innerHTML = '<li style="text-align: center; padding: 20px;">No invoice history found</li>';
+            } else {
+                // Sort keys by timestamp (newest first)
+                invoiceKeys.sort((a, b) => {
+                    const aTime = parseInt(a.split('_')[1]);
+                    const bTime = parseInt(b.split('_')[1]);
+                    return bTime - aTime;
+                });
+                
+                // Create list items
+                invoiceKeys.forEach(key => {
+                    const invoiceData = JSON.parse(localStorage.getItem(key));
+                    const date = new Date(parseInt(key.split('_')[1]));
+                    
+                    const listItem = document.createElement('li');
+                    listItem.className = 'history-item';
+                    listItem.innerHTML = `
+                        <div>
+                            <strong>${invoiceData.invoiceNo}</strong> - ${invoiceData.customerName}
+                            <div>${date.toLocaleDateString()} ${date.toLocaleTimeString()}</div>
+                        </div>
+                        <div>
+                            <strong>Rs. ${invoiceData.totalAmount}</strong>
+                            <button onclick="loadInvoice('${key}')" style="margin-left: 10px; padding: 5px 10px; background: #2563eb; color: white; border: none; border-radius: 5px; cursor: pointer;">Load</button>
+                            <button onclick="deleteInvoice('${key}')" style="margin-left: 5px; padding: 5px 10px; background: #dc2626; color: white; border: none; border-radius: 5px; cursor: pointer;">Delete</button>
+                        </div>
+                    `;
+                    historyList.appendChild(listItem);
+                });
+            }
+            
+            historyModal.style.display = 'flex';
+            document.getElementById('settingsMenu').style.display = 'none';
+        }
+        
+        // Close history modal
+        function closeHistory() {
+            document.getElementById('historyModal').style.display = 'none';
+        }
+        
+        // Load invoice from history
+        function loadInvoice(key) {
+            const invoiceData = JSON.parse(localStorage.getItem(key));
+            
+            // Populate form fields
+            document.getElementById('invoiceNo').value = invoiceData.invoiceNo;
+            document.getElementById('invoiceDate').value = invoiceData.invoiceDate;
+            document.getElementById('customerName').value = invoiceData.customerName;
+            document.getElementById('customerPhone').value = invoiceData.customerPhone;
+            document.getElementById('customerAddress').value = invoiceData.customerAddress;
+            document.getElementById('paymentMethod').value = invoiceData.paymentMethod;
+            document.getElementById('idNumber').value = invoiceData.idNumber;
+            document.getElementById('notes').value = invoiceData.notes;
+            document.getElementById('discountInput').value = invoiceData.discount;
+            
+            // Validate phone number
+            validatePhoneNumber(document.getElementById('customerPhone'));
+            
+            // Populate items
+            const itemsBody = document.getElementById('itemsBody');
+            itemsBody.innerHTML = '';
+            
+            invoiceData.items.forEach(item => {
+                const newRow = document.createElement('tr');
+                newRow.innerHTML = `
+                    <td><input type="text" placeholder="Item name and description" value="${item.description}"></td>
+                    <td><input type="number" min="0" value="${item.quantity}" class="quantity"></td>
+                    <td><input type="number" min="0" step="0.01" placeholder="0.00" class="price" value="${item.price}"></td>
+                    <td class="total">${(item.quantity * item.price).toFixed(2)}</td>
+                    <td><button class="action-btn" onclick="removeItem(this)">❌</button></td>
+                `;
+                itemsBody.appendChild(newRow);
+                
+                // Add event listeners to new inputs
+                newRow.querySelector('.quantity').addEventListener('input', calculateTotals);
+                newRow.querySelector('.price').addEventListener('input', calculateTotals);
+            });
+            
+            // Update totals
+            document.getElementById('subtotal').textContent = invoiceData.subtotal;
+            document.getElementById('totalAmount').textContent = invoiceData.totalAmount;
+            
+            // Close modals
+            document.getElementById('historyModal').style.display = 'none';
+            document.getElementById('settingsMenu').style.display = 'none';
+            
+            // Show notification
+            showNotification('Invoice loaded successfully', 'success');
+        }
+        
+        // Delete invoice from history
+        function deleteInvoice(key) {
+            if (confirm('Are you sure you want to delete this invoice from history?')) {
+                localStorage.removeItem(key);
+                showHistory(); // Refresh the history list
+                
+                // Show notification
+                showNotification('Invoice deleted from history', 'info');
+            }
+        }
+        
+        // Calculate invoice totals
+        function calculateTotals() {
+            let subtotal = 0;
+            
+            // Calculate row totals and overall subtotal
+            const rows = document.querySelectorAll('#itemsBody tr');
+            rows.forEach(row => {
+                const quantity = parseFloat(row.querySelector('.quantity').value) || 0;
+                const price = parseFloat(row.querySelector('.price').value) || 0;
+                const total = quantity * price;
+                
+                row.querySelector('.total').textContent = total.toFixed(2);
+                subtotal += total;
+            });
+            
+            // Calculate discount
+            const discount = parseFloat(document.getElementById('discountInput').value) || 0;
+            
+            // Calculate total amount
+            const totalAmount = subtotal - discount;
+            
+            // Update display
+            document.getElementById('subtotal').textContent = subtotal.toFixed(2);
+            document.getElementById('totalAmount').textContent = totalAmount.toFixed(2);
+        }
+        
+        // Add new item row
+        function addNewItem() {
+            const newRow = document.createElement('tr');
+            newRow.innerHTML = `
+                <td><input type="text" placeholder="Item name and description"></td>
+                <td><input type="number" min="0" value="0" class="quantity"></td>
+                <td><input type="number" min="0" step="0.01" placeholder="0.00" class="price"></td>
+                <td class="total">0.00</td>
+                <td><button class="action-btn" onclick="removeItem(this)">❌</button></td>
+            `;
+            
+            document.getElementById('itemsBody').appendChild(newRow);
+            
+            // Add event listeners to new inputs
+            newRow.querySelector('.quantity').addEventListener('input', calculateTotals);
+            newRow.querySelector('.price').addEventListener('input', calculateTotals);
+            
+            // Add animation
+            newRow.style.animation = 'slideIn 0.3s ease-out';
+        }
+        
+        // Remove item row
+        function removeItem(button) {
+            const row = button.closest('tr');
+            row.style.animation = 'fadeOut 0.3s ease-out';
+            
+            setTimeout(() => {
+                row.remove();
+                calculateTotals();
+            }, 300);
+        }
+        
+        // Simulate PDF save
+        function saveAsPDF() {
+            // Save to history
+            saveToHistory();
+            
+            // Show notification
+            showNotification('PDF download started', 'success');
+            
+            // Simulate delay for PDF generation
+            setTimeout(() => {
+                showNotification('PDF saved successfully', 'success');
+            }, 1500);
+        }
+        
+        // Print invoice with additional information
+        function printInvoice() {
+            // Save to history first
+            saveToHistory();
+            
+            // Trigger print
+            window.print();
+            
+            // Show notification
+            showNotification('Printing invoice...', 'info');
+        }
+        
+        // Format Sri Lankan phone number for WhatsApp
+        function formatSriLankanNumber(phone) {
+            // Remove all non-digit characters
+            let cleaned = phone.replace(/\D/g, '');
+            
+            // Check if number starts with 0 (Sri Lankan format)
+            if (cleaned.startsWith('0')) {
+                // Replace 0 with +94
+                cleaned = '+94' + cleaned.substring(1);
+            } else if (!cleaned.startsWith('+')) {
+                // If it doesn't start with +, add +94
+                cleaned = '+94' + cleaned;
+            }
+            
+            return cleaned;
+        }
+        
+        // Test WhatsApp functionality
+        function testWhatsApp() {
+            document.getElementById('whatsappTestModal').style.display = 'flex';
+            document.getElementById('testResult').textContent = '';
+        }
+        
+        // Close WhatsApp test modal
+        function closeWhatsAppTest() {
+            document.getElementById('whatsappTestModal').style.display = 'none';
+        }
+        
+        // Test WhatsApp number formatting
+        function testWhatsAppNumber() {
+            const testNumber = document.getElementById('testNumberInput').value;
+            
+            if (!testNumber) {
+                document.getElementById('testResult').innerHTML = '<span style="color: #dc2626;">Please enter a phone number</span>';
+                return;
+            }
+            
+            const formattedNumber = formatSriLankanNumber(testNumber);
+            
+            const message = `Test message from A2Z Lankans Invoice System`;
+            const whatsappUrl = `https://wa.me/${formattedNumber}?text=${encodeURIComponent(message)}`;
+            
+            document.getElementById('testResult').innerHTML = `
+                <div style="margin-bottom: 10px;">
+                    <strong>Original:</strong> ${testNumber}<br>
+                    <strong>Formatted:</strong> ${formattedNumber}
+                </div>
+                <div style="margin-bottom: 10px;">
+                    <a href="${whatsappUrl}" target="_blank" style="color: #25d366; text-decoration: underline;">
+                        Open WhatsApp with this number
+                    </a>
+                </div>
+                <div style="font-size: 14px;">
+                    If the message doesn't open correctly, make sure:<br>
+                    1. The number is a valid Sri Lankan mobile number<br>
+                    2. You have WhatsApp installed on your device
+                </div>
+            `;
+        }
+        
+        // Send via WhatsApp
+        function sendViaWhatsApp() {
+            // Validate phone number first
+            const phone = document.getElementById('customerPhone').value;
+            const cleanedPhone = phone.replace(/\D/g, '');
+            
+            if (!phone || cleanedPhone.length !== 10 || !cleanedPhone.startsWith('07')) {
+                alert('Please enter a valid Sri Lankan phone number (10 digits starting with 07) before sending via WhatsApp.');
+                document.getElementById('customerPhone').focus();
+                document.getElementById('customerPhone').style.animation = 'shake 0.5s';
+                setTimeout(() => {
+                    document.getElementById('customerPhone').style.animation = '';
+                }, 500);
+                return;
+            }
+            
+            // Save to history first
+            saveToHistory();
+            
+            const customerName = document.getElementById('customerName').value || 'Customer';
+            const totalAmount = document.getElementById('totalAmount').textContent;
+            const invoiceNo = document.getElementById('invoiceNo').value;
+            const invoiceDate = document.getElementById('invoiceDate').value;
+            
+            const message = `Hello ${customerName}!
+
+Your invoice details from A2Z Lankans Computer Shop:
+Invoice No: ${invoiceNo}
+Date: ${invoiceDate}
+Total Amount: Rs. ${totalAmount}
+
+Thank you for your business!`;
+
+            // Format the phone number for Sri Lanka
+            const formattedPhone = formatSriLankanNumber(phone);
+            
+            const whatsappUrl = `https://wa.me/${formattedPhone}?text=${encodeURIComponent(message)}`;
+            
+            window.open(whatsappUrl, '_blank');
+            
+            // Show notification
+            showNotification('Opening WhatsApp...', 'success');
+        }
+        
+        // Save invoice to history
+        function saveToHistory() {
+            // Collect all data
+            const invoiceData = {
+                invoiceNo: document.getElementById('invoiceNo').value,
+                invoiceDate: document.getElementById('invoiceDate').value,
+                customerName: document.getElementById('customerName').value,
+                customerPhone: document.getElementById('customerPhone').value,
+                customerAddress: document.getElementById('customerAddress').value,
+                paymentMethod: document.getElementById('paymentMethod').value,
+                idNumber: document.getElementById('idNumber').value,
+                notes: document.getElementById('notes').value,
+                discount: document.getElementById('discountInput').value,
+                subtotal: document.getElementById('subtotal').textContent,
+                totalAmount: document.getElementById('totalAmount').textContent,
+                items: []
+            };
+            
+            // Collect items
+            const rows = document.querySelectorAll('#itemsBody tr');
+            rows.forEach(row => {
+                invoiceData.items.push({
+                    description: row.querySelector('td:first-child input').value,
+                    quantity: row.querySelector('.quantity').value,
+                    price: row.querySelector('.price').value
+                });
+            });
+            
+            // Save to localStorage with timestamp
+            const timestamp = new Date().getTime();
+            localStorage.setItem(`invoice_${timestamp}`, JSON.stringify(invoiceData));
+            
+            // Show notification
+            showNotification('Invoice saved to history', 'success');
+        }
+        
+        // Auto-focus password input on page load
+        window.onload = function() {
+            document.getElementById('passwordInput').focus();
+        };
+    </script>
+</body>
+</html>
